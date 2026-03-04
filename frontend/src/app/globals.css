@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Dark navy palette */
+  --background: hsl(222, 47%, 5%);
+  --foreground: hsl(210, 40%, 95%);
+  --card: hsl(222, 40%, 8%);
+  --card-foreground: hsl(210, 40%, 95%);
+  --popover: hsl(222, 40%, 8%);
+  --popover-foreground: hsl(210, 40%, 95%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(222, 30%, 14%);
+  --secondary-foreground: hsl(210, 40%, 80%);
+  --muted: hsl(222, 30%, 12%);
+  --muted-foreground: hsl(215, 20%, 55%);
+  --accent: hsl(217, 91%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --border: hsl(222, 30%, 16%);
+  --input: hsl(222, 30%, 14%);
+  --ring: hsl(217, 91%, 60%);
+  --radius: 0.75rem;
+
+  --sidebar-background: hsl(222, 47%, 6%);
+  --sidebar-foreground: hsl(215, 20%, 65%);
+  --sidebar-primary: hsl(217, 91%, 60%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(222, 30%, 12%);
+  --sidebar-accent-foreground: hsl(210, 40%, 90%);
+  --sidebar-border: hsl(222, 30%, 13%);
+  --sidebar-ring: hsl(217, 91%, 60%);
+
+  --chart-1: hsl(217, 91%, 60%);
+  --chart-2: hsl(160, 70%, 45%);
+  --chart-3: hsl(280, 65%, 60%);
+  --chart-4: hsl(43, 96%, 56%);
+  --chart-5: hsl(340, 82%, 60%);
+}
+
+* {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: hsl(222, 47%, 5%);
+  color: hsl(210, 40%, 95%);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  @apply bg-white/[0.04] backdrop-blur-md border border-white/[0.08] rounded-xl;
+}
+
+/* Subtle gradient border */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(hsl(222, 40%, 8%), hsl(222, 40%, 8%)) padding-box,
+              linear-gradient(135deg, hsl(217, 91%, 60%, 0.5), hsl(280, 65%, 60%, 0.3)) border-box;
+  border: 1px solid transparent;
+}
+
+/* Blue glow effect */
+.glow-blue {
+  box-shadow: 0 0 24px -6px hsla(217, 91%, 60%, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(222, 40%, 8%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(222, 30%, 20%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217, 91%, 60%, 0.5);
+}
+
+.filepond--credits {
+  display: none;
+}
+
+.custom-markdown.prose {
+  max-width: 100%;
+}
+
+[data-sidebar="menu"] {
+  @apply gap-1;
+}
+
+[data-sidebar="content"] {
+  @apply gap-2;
+}
+
+#proxy-renderer,
+#msdoc-renderer {
+  height: 100%;
+}
